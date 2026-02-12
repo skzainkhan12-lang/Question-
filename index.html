@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation 🌹</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(-45deg, #2c0003, #800020, #b33939, #2c0003);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #container {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 85%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 { font-size: 24px; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        
+        .buttons { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn { background: #ff4d6d; color: white; box-shadow: 0 0 15px #ff4d6d; }
+        #noBtn { background: #4a4a4a; color: white; }
+
+        .hidden { display: none !important; }
+
+        /* Dress Code Page */
+        #dress-code {
+            animation: fadeIn 1s ease-in;
+        }
+
+        .black-outfit-box {
+            background: #1a1a1a;
+            border: 2px solid #gold; /* Placeholder for gold color */
+            border-color: #d4af37;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+        }
+
+        .outfit-text {
+            color: #d4af37;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.6);
+            font-size: 20px;
+            user-select: none;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="romanticSong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        <div id="page1">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Z3Ewdm56Z3Ewdm56Z3Ewdm56Z3Ewdm56Z3Ewdm56ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbZYpSmlmG9j3A/giphy.gif" width="150" alt="Cute Cat">
+            <h1>Will you be my date on <br><span style="color: #ff4d6d;">March 22nd?</span></h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="showSuccess()">Yes</button>
+                <button id="noBtn" onclick="rejectDate()">No</button>
+            </div>
+        </div>
+
+        <div id="page2" class="hidden">
+            <h1>YAY! ❤️</h1>
+            <p>I'm the luckiest person in the world.</p>
+            <p>We're going to:</p>
+            <h2 style="color: #ff4d6d; letter-spacing: 1px;">PREZMO</h2>
+            <button onclick="showDressCode()" style="background: white; color: black; margin-top: 20px;">One more thing... ➔</button>
+        </div>
+
+        <div id="page3" class="hidden">
+            <div id="dress-code">
+                <h1>The Dress Code 🥂</h1>
+                <p>To make the night extra special, I have a tiny request...</p>
+                <div class="black-outfit-box">
+                    <p class="outfit-text">Elegant Black</p>
+                    <p>Please wear your favorite <br><strong>Black Outfit</strong></p>
+                </div>
+                <p style="margin-top: 20px; font-style: italic;">You'll look stunning as always.</p>
+                <p>See you on the 22nd! ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const song = document.getElementById('romanticSong');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 300);
+
+        function rejectDate() {
+            noCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Increase size
+            let size = 18 + (noCount * 20);
+            yesBtn.style.fontSize = size + 'px';
+            yesBtn.style.padding = (size/2) + 'px ' + size + 'px';
+
+            const phrases = ["No", "Are you sure?", "Think of the pasta!", "Please?", "I'll be sad...", "Pretty please?", "Yes is right there!"];
+            noBtn.innerText = phrases[Math.min(noCount, phrases.length - 1)];
+        }
+
+        function showSuccess() {
+            song.play(); // Starts music on "Yes" click
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function showDressCode() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
